@@ -62,4 +62,4 @@ hist(residuals,
      xlab = "Residual (stars)",
      main = "Histogram of Residuals")
 
-# Independence depends on how the visits were collected.
+# Independence is uncertain because nearby restaurants may share the same lunch rush.
