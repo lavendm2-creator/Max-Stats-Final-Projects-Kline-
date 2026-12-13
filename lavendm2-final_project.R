@@ -1,8 +1,9 @@
 library(readr)
 
 # Set your working directory to the folder containing data.csv.
-# On ELSA, you can uncomment the next line:
+# On ELSA, uncomment the next line if your files are in this folder:
 # setwd("/courses/STA145/lavendm2")
+
 data <- read_csv("data.csv")
 
 # Check the number of rows and columns, variable names, and summary.
@@ -19,48 +20,59 @@ table_1 <- data.frame(
   Minimum = c(min(data$star_rating), min(data$lunch)),
   Maximum = c(max(data$star_rating), max(data$lunch))
 )
+
 print(table_1)
 
-# Linear regression: use the 2 p.m. headcount to predict Google rating.
+# Use the 2 p.m. headcount to predict Google star rating.
 linear_model <- lm(star_rating ~ lunch, data = data)
 summary(linear_model)
 
 # Calculate the 95% confidence interval for the slope.
 # With 28 visits and 2 estimated coefficients, there are 26 degrees
-# of freedom. The corresponding 95% t critical value is 2.0555.
+# of freedom. The 95% t critical value is approximately 2.0555.
 slope_table <- summary(linear_model)$coefficients
 slope <- slope_table["lunch", "Estimate"]
 margin <- 2.0555 * slope_table["lunch", "Std. Error"]
+
 print(c(lower = slope - margin, upper = slope + margin))
 
-# Figure 1: plot headcount on the x-axis and Google rating on the y-axis.
-plot(data$lunch, data$star_rating,
-     xlab = "People at 2 p.m.",
-     ylab = "Google rating (stars)",
-     main = "Google Rating by 2 p.m. Headcount")
+# UPDATED PLOTTING SECTION -------------------------------------------
 
-# Add the fitted regression line.
-abline(linear_model)
-
-# Add dashed quadrant lines at the mean of each variable.
-meanx <- mean(data$lunch)
-meany <- mean(data$star_rating)
-abline(v = meanx, col = "black", lty = 2)
-abline(h = meany, col = "black", lty = 2)
-
-# Check linearity and equal spread.
-# Look for a curve or a change in the spread of points around zero.
+# Diagnostic plot: check linearity and equal spread.
+# Each residual is the actual rating minus the predicted rating.
 residuals <- linear_model$residuals
+
 plot(data$lunch, residuals,
      xlab = "People at 2 p.m.",
      ylab = "Residual (stars)",
      main = "Residuals by 2 p.m. Headcount")
+
+# Draw a horizontal line at zero on the diagnostic plot.
 abline(h = 0)
 
-# Check normality: look for an approximately bell-shaped distribution.
+# Figure 1: Google rating by 2 p.m. headcount.
+# This plot starts a new graph.
+plot(data$lunch, data$star_rating,
+     xlab = "People at 2 p.m.",
+     ylab = "Google rating (stars)",
+     main = "Figure 1. Google Rating by 2 p.m. Headcount")
+
+# Draw the fitted regression line.
+abline(linear_model)
+
+# Draw dashed quadrant lines at the mean headcount and mean rating.
+meanx <- mean(data$lunch)
+meany <- mean(data$star_rating)
+
+abline(v = meanx, col = "black", lty = 2)
+abline(h = meany, col = "black", lty = 2)
+
+# Figure 2: histogram for checking whether residuals are
+# approximately bell-shaped. Each bar counts visits in a residual range.
 hist(residuals,
      xlab = "Residual (stars)",
-     main = "Histogram of Residuals")
+     ylab = "Frequency",
+     main = "Figure 2. Histogram of Residuals")
 
 # Independence depends on how the visits were collected.
-# Independence is uncertain because nearby restaurants may share the same lunch rush.
+# Nearby restaurants may share the same lunch rush.
