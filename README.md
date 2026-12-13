@@ -1,34 +1,51 @@
-# Restaurant Google Ratings and 2 p.m. Lunch Crowds
+# Google Star Ratings and Restaurant Headcounts at 2 p.m.
+
+Max Lavender | STA 145 | Final Project Replication Package
 
 ## Research question
 
-Is a restaurant’s Google star rating related to the number of people inside at 2 p.m.?
+Is a restaurant’s Google star rating related to the number of people present at 2 p.m.?
 
-## Data and measurement
+## Data and methods
 
-I analyzed 28 restaurant observations from Quaker Bridge Mall and TCNJ’s Campus Town. The restaurants were chosen because they were accessible, making this a convenience sample. I analyzed the data but did not personally collect it.
+I collected data from a convenience sample of restaurants I could visit in person, including restaurants at Quaker Bridge Mall. Each row in `data.csv` represents one restaurant visit. I recorded a headcount and a Google star rating for all 28 visits, so I included all 28 in the analysis.
 
-- Each row in the dataset represents one restaurant visit.
-- `lunch` is the number of people inside the restaurant at 2 p.m., excluding employees. Counting at the same time makes the visits easier to compare. It measures how busy the restaurant was at that moment.
-- `star_rating` is the restaurant’s Google rating out of five stars. The ratings were looked up after the visits and recorded with decimals.
-- All 28 observations had both a headcount and a Google rating, so I included all 28 in the analysis.
-- The two entries named DoneRight Doner Kebab represent different locations. One had 27 people at 2 p.m., and the other had 13.
+I measured how busy each restaurant was by counting the people present at 2 p.m. and recording the total in `lunch`. Each person counted as one. Using the same time for every visit gave me a consistent point of comparison. The count captures one moment during the day, and restaurant size affects what that count means. For example, 20 people could fill a small café and leave many seats open in a larger restaurant.
 
-## Files
+I measured restaurant ratings using the Google star rating displayed for each restaurant. I recorded the rating out of five stars, including the decimal, in `star_rating`.
 
-- `data.csv` contains the restaurant observations.
-- The `.R` file contains the code that creates the descriptive statistics table, runs the linear regression, and produces the graphs.
+Both variables are quantitative. I used simple linear regression with `lunch` as the predictor and `star_rating` as the outcome. The slope estimates how much the predicted Google rating changes for each additional person present at 2 p.m. Because I used a convenience sample, the findings apply most directly to the visits I observed.
 
-## How to run the analysis
+## Repository files
 
-1. On the GitHub repository page, click **Code**, then **Download ZIP**.
-2. Extract the ZIP and keep the R script and `data.csv` in the same folder.
-3. Open RStudio. Choose **Session > Set Working Directory > Choose Directory** and select the folder containing both files.
-4. If the `readr` package is not installed, type `install.packages("readr")` in the Console and press Enter.
-5. Open the `.R` file. Click the arrow next to **Source** and choose **Source with Echo**.
-6. In the Console, look for Table 1, the regression results, and the 95% confidence interval for the slope.
-7. In the Plots pane, use the back arrow to see all three graphs: the scatterplot of Google rating by headcount, the residual plot, and the histogram of residuals.
+| File | Contents |
+|---|---|
+| `data.csv` | Restaurant visit data used in the analysis. |
+| `lavendm2-final_project.R` | R script that reads the data and reproduces the tables, regression output, and graphs. |
+| `README.md` | Description of the data, measures, and steps for reproducing the analysis. |
 
-## Expected result
+## How to reproduce the analysis
 
-The regression uses the 2 p.m. headcount to predict Google star rating. The slope is about −0.0116 stars per person, and the p-value is .201. In this sample, restaurants with 10 more people had a predicted rating about 0.12 stars lower. The evidence was too weak to conclude that lunch crowd size and Google rating have a linear relationship.
+1. On the repository’s main GitHub page, select **Code → Download ZIP** and extract the ZIP file.
+2. Open `lavendm2-final_project.R` in RStudio. Keep `data.csv` in the same folder as the script.
+3. In RStudio, select **Session → Set Working Directory → To Source File Location**. This lets R find `data.csv`.
+4. If this is your first time using the `readr` package, run `install.packages("readr")` in the R console.
+5. Run the following command in the console to execute the entire script and display the results:
+
+```r
+source("lavendm2-final_project.R", echo = TRUE)
+```
+
+## What the script produces
+
+- **Data checks.** The console displays the dataset dimensions, column names, and summary.
+- **Table 1.** The console displays the mean, standard deviation, minimum, and maximum for Google star rating and 2 p.m. headcount.
+- **Regression results.** The console displays the estimated slope, its p-value, and the model’s R-squared. It then prints the lower and upper limits of the 95% confidence interval for the slope.
+- **Figure 1.** A scatterplot shows headcount on the x-axis and Google star rating on the y-axis. The solid line shows the fitted regression. The dashed lines divide the plot at the mean headcount and mean rating.
+- **Assumption checks.** A residual plot helps assess linearity and equal spread. A histogram helps assess whether the residuals are approximately normally distributed. Independence depends on how the visits were collected. Restaurants in the same mall may share a lunch rush.
+
+The graphs appear in RStudio’s **Plots** pane. Use the back arrow in that pane to see the earlier graphs.
+
+## Results
+
+The estimated slope was −0.0116 stars per additional person. In this sample, a difference of 10 people corresponded to a predicted rating about 0.12 stars lower. The 95% confidence interval for the slope ranged from −0.0299 to 0.0066 stars per person, and the p-value was .201. At the .05 significance level, these visits provided insufficient evidence of a linear relationship between 2 p.m. headcount and Google star rating.
